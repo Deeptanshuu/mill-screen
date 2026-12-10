@@ -81,7 +81,7 @@ p{{margin-top:22px;font-size:22px;color:#222}}
 </style></head><body><div class="b">
 <div class="l">
  <h1>{SHIELD.format(s=78)}Mill</h1>
- <p>A fast, single-pass model for multilingual toxicity</p>
+ <p>A decision model for multilingual toxicity</p>
  <div class="meta">7 languages &nbsp;/&nbsp; 6 labels &nbsp;/&nbsp; XLM-RoBERTa-large</div>
 </div>
 <div class="r">{card(es, 44)}<div class="rule"></div>{card(fr, 218)}
