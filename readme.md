@@ -15,7 +15,7 @@
 
 ## What you get
 
-**A classifier you call like a function.** Mill reads a comment once and returns a probability for
+**A decision model you call like a function.** Mill reads a comment once and returns a probability for
 each of `toxic`, `severe_toxic`, `obscene`, `threat`, `insult` and `identity_hate`. The labels are
 independent, so one comment can carry several or none. Each label has its own decision threshold,
 tuned on the validation split. It covers English, Russian, Turkish, Spanish, French, Italian and

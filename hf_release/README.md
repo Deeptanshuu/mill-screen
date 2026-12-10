@@ -64,7 +64,7 @@ model-index:
 
 **Unstructured comment in, typed probabilistic decisions out.**
 
-Six independent toxicity probabilities per comment, in one forward pass, for English, Russian,
+A decision model for multilingual toxicity: six independent toxicity probabilities per comment, in one forward pass, for English, Russian,
 Turkish, Spanish, French, Italian and Portuguese. XLM-RoBERTa-large plus one language-conditioned
 attention block. Similar in idea to TypeSafe's
 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev); not affiliated.
