@@ -7,7 +7,7 @@
 
 **One comment in, six independent toxicity probabilities out, in any of seven languages, in a single forward pass.**
 
-**[Model on Hugging Face](https://huggingface.co/Deeptanshuu/mill-screen)** &nbsp;&nbsp;|&nbsp;&nbsp; **[Results](docs/RESULTS.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **[Model card](hf_release/README.md)**
+**[Run the playground](#run-the-playground)** &nbsp;&nbsp;|&nbsp;&nbsp; **[Model on Hugging Face](https://huggingface.co/Deeptanshuu/mill-screen)** &nbsp;&nbsp;|&nbsp;&nbsp; **[Results](docs/RESULTS.md)** &nbsp;&nbsp;|&nbsp;&nbsp; **[Model card](hf_release/README.md)**
 
 </div>
 
@@ -21,28 +21,38 @@ independent, so one comment can carry several or none. Each label has its own de
 tuned on the validation split. It covers English, Russian, Turkish, Spanish, French, Italian and
 Portuguese, on XLM-RoBERTa-large with a language-conditioned attention block on top.
 
-**A demo to try it in.** `streamlit_app.py` detects the language, scores the comment and shows
-every label against its threshold. Three comments, as the model scores them:
+## Run the playground
 
-<img src="docs/images/demo-spanish.png" alt="'Eres un completo idiota y nadie te quiere.', Spanish, toxic: insult 99.3%, toxic 98.7% and obscene 84.1% are over their thresholds; severe toxic 7.0%, identity hate 5.0% and threat 2.7% are under" width="100%">
+With [uv](https://docs.astral.sh/uv/) installed, run these commands from a terminal.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/images/demo-threat.png" alt="'I know where you live and I will find you.', English, toxic: only threat is over its threshold, at 58.8%; toxic is at 17.7%" width="100%">
-</td>
-<td width="50%" valign="top">
-<img src="docs/images/demo-clean.png" alt="'Thanks for the fix, works on my machine now.', English, non-toxic: every label under 6%" width="100%">
-</td>
-</tr>
-<tr>
-<td valign="top"><sub>A threat with no insult or swearing in it: only <code>threat</code> fires.</sub></td>
-<td valign="top"><sub>An ordinary reply: every label stays far under its threshold.</sub></td>
-</tr>
-</table>
+```sh
+git clone https://github.com/Deeptanshuu/mill-screen.git
+cd mill-screen
+uv run playground.py
+```
 
-The numbers are the v2 checkpoint's output, recorded in
-[`docs/images/src/predictions.jsonl`](docs/images/src/predictions.jsonl).
+Open [127.0.0.1:8765](http://127.0.0.1:8765) once the model loads. The first run downloads
+about 2.3 GB of model files. Later runs reuse the files in `weights/toxic_classifier_xlmr_v2/best_model`.
+The playground runs on your computer and scores each edit after you pause typing. For short
+comments, pick a language if automatic detection gets it wrong.
+
+<img src="docs/images/playground.png" alt="Mill flags a Spanish comment for toxicity, obscenity and insult. The other three scores stay below their white threshold markers." width="100%">
+
+**Try the English example about knowing where someone lives.** Only the threat label fires.
+Choose **Thresholds**, then move the threat line above 58.8%. The flag disappears while the
+score stays put. **Reset all** restores the published thresholds. These changes stay in the
+browser tab. **Copy** exports scores, thresholds and labels as JSON without the comment.
+
+| From the repo root | What it does |
+|---|---|
+| `uv run playground.py --check` | Scores the eight [recorded examples](docs/images/src/predictions.jsonl) and checks every label decision against v2 |
+| `uv run --no-project python playground.py --export mill.html` | Writes a standalone file with the recorded examples and threshold controls. No model download or live input |
+
+The [loader](playground.py#L44) uses the local model class and the [published thresholds](hf_release/thresholds.json).
+The [scoring endpoint](playground.py#L120) accepts up to 4,000 characters. The interface tells you
+when the model sees only the first 510 text tokens plus two special tokens.
+
+> Mill can flag neutral comments that mention identity. [Read the bias study](experiments/identity_bias.md) before using scores for moderation.
 
 ## Use it from Python
 
@@ -122,7 +132,7 @@ them keeps every gap. Mill trained on this test set's distribution; the baseline
 > **Known bias.** Short, benign self-descriptions that name an identity are over-flagged as toxic.
 > Read [experiments/identity_bias.md](experiments/identity_bias.md) before deploying.
 
-## Run it
+## Streamlit and training setup
 
 ```bash
 git clone https://github.com/Deeptanshuu/mill-screen.git
@@ -137,7 +147,7 @@ evaluation expect:
 uv run huggingface-cli download Deeptanshuu/mill-screen pytorch_model.bin --local-dir weights/toxic_classifier_xlmr_v2/best_model
 ```
 
-Then start the demo and open http://localhost:8501:
+Start the original Streamlit demo and open [localhost:8501](http://localhost:8501).
 
 ```bash
 uv run streamlit run streamlit_app.py

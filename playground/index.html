@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mill · Multilingual toxicity classifier</title>
+<meta name="description" content="Score a comment across six labels, explore seven languages and see how the decision thresholds work.">
+<style>/* STYLES */</style>
+<!-- LICENSE -->
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2 12h20"/></symbol>
+  <symbol id="adjust" viewBox="0 0 24 24"><path d="M4 7h4m5 0h7M4 17h8m5 0h3"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></symbol>
+</svg>
+<header>
+  <div class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12h6m-3-3v6"/></svg>Mill</div>
+  <h1>Multilingual toxicity classifier</h1>
+  <nav>
+    <button id="notes">Model notes</button>
+    <a href="https://github.com/Deeptanshuu/mill-screen" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div class="workspace">
+    <section class="editor" aria-label="Comment">
+      <div class="row">
+        <label class="language"><svg><use href="#globe"/></svg>
+          <select id="language" aria-label="Language"></select>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <button id="clear" hidden>Clear <svg><use href="#cross"/></svg></button>
+        <span id="index"></span>
+      </div>
+      <textarea id="comment" rows="4" maxlength="4000" placeholder="Write or paste a comment…" aria-label="Comment to analyse" spellcheck="false" dir="auto"></textarea>
+      <p id="message" role="status"></p>
+      <div class="row actions">
+        <button id="status"><i></i><span></span></button>
+        <button id="next">Next example <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="results" aria-label="Model scores">
+      <div class="row">
+        <h2 id="summary" aria-live="polite"></h2>
+        <button id="tune" aria-pressed="false"><svg><use href="#adjust"/></svg><span>Thresholds</span></button>
+      </div>
+      <div id="scores"></div>
+      <div class="row legend">
+        <span id="hint">Line marks each label’s threshold</span>
+        <button id="reset" hidden>Reset all</button>
+        <button id="copy" aria-label="Copy scores as JSON"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button>
+      </div>
+    </section>
+  </div>
+  <section class="samples" aria-label="Example comments">
+    <div class="row">
+      <h2>Examples</h2>
+      <div class="filters" role="group" aria-label="Filter examples">
+        <button aria-pressed="true">All</button><button aria-pressed="false">Flagged</button><button aria-pressed="false">Unflagged</button>
+      </div>
+    </div>
+    <div id="examples"></div>
+  </section>
+</main>
+<footer><span>Mill v2 · XLM-RoBERTa-large</span><a href="https://github.com/Deeptanshuu/mill-screen/blob/main/experiments/identity_bias.md">Known bias with identity terms <svg><use href="#external"/></svg></a></footer>
+<dialog aria-labelledby="title">
+  <div class="row"><h2 id="title">Model notes</h2><button aria-label="Close" id="close"><svg><use href="#cross"/></svg></button></div>
+  <p id="mode"></p>
+  <p>Mill scores six labels independently. Each white line marks a threshold tuned on validation data. A score on or above that line flags the label. Adjust the lines to explore other decisions. The scores stay the same.</p>
+  <p><strong>Read the comment before acting.</strong> Mill can flag neutral statements about identity. Check the context even when a score is high.</p>
+  <a href="https://huggingface.co/Deeptanshuu/mill-screen" target="_blank" rel="noopener">Read the model card <svg><use href="#external"/></svg></a>
+</dialog>
+<script type="application/json" id="data">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>
